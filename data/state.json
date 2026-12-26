@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "as_of": "2026-12-26T14:25:47+05:30",
+ "as_of": "2026-12-26T14:25:53+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
@@ -28,15 +28,15 @@
    "long_only": true,
    "capital_inr": 100000.0,
    "started_at": null,
-   "equity_usd": 1075.85,
-   "equity_inr": 99996.47,
+   "equity_usd": 1075.89,
+   "equity_inr": 100000.18,
    "fx_usdinr": 92.9465,
    "positions": [],
    "equity_series": [
     {
-     "t": "2026-12-26T14:25:47+05:30",
-     "usd": 1075.85,
-     "inr": 100000.0
+     "t": "2026-12-26T14:25:53+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ]
   },
@@ -46,25 +46,25 @@
    "long_only": false,
    "capital_inr": 100000.0,
    "started_at": null,
-   "equity_usd": 1075.85,
-   "equity_inr": 99996.47,
+   "equity_usd": 1075.89,
+   "equity_inr": 100000.18,
    "fx_usdinr": 92.9465,
    "positions": [],
    "equity_series": [
     {
-     "t": "2026-12-26T14:25:47+05:30",
-     "usd": 1075.85,
-     "inr": 100000.0
+     "t": "2026-12-26T14:25:53+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ]
   }
  ],
- "started_at": "2026-12-26T14:25:47+05:30",
+ "started_at": "2026-12-26T14:25:53+05:30",
  "next_cycle_at": "2026-12-27T13:35:00+05:30",
  "next_cycle_kind": "daily check",
  "equity_series": [
   {
-   "t": "2026-12-26T14:25:47+05:30",
+   "t": "2026-12-26T14:25:53+05:30",
    "inr": 100000.0,
    "error": null
   }
