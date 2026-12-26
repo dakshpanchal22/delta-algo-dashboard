@@ -22,7 +22,13 @@ function money(v, cur = '₹', d = 2) {
 }
 const inr = (v, d = 2) => money(v, '₹', d);
 const usd = (v) => money(v, '$', 2);
-const pct = (v, d = 2) => v == null || !isFinite(v) ? '—' : (v < 0 ? '−' : '+') + Math.abs(v).toFixed(d) + '%';
+const pct = (v, d = 2) => {
+    if (v == null || !isFinite(v))
+        return '—';
+    if (Math.abs(v) < 0.5 * Math.pow(10, -d))
+        return (0).toFixed(d) + '%';
+    return (v < 0 ? '−' : '+') + Math.abs(v).toFixed(d) + '%';
+};
 const num = (v, d = 2) => v == null || !isFinite(v) ? '—' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
 const cls = (v) => (v == null || !isFinite(v) ? 'muted' : v > 0 ? 'up' : v < 0 ? 'down' : 'muted');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1006,6 +1012,12 @@ function renderUnderwater(st) {
     const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ',' + Y(p.v).toFixed(1)).join(' ');
     const area = d + ' L' + X(x1).toFixed(1) + ',' + P + ' L' + X(x0).toFixed(1) + ',' + P + ' Z';
     const eps = (st.equity && st.equity.episodes) || [];
+    const deepest = st.equity && st.equity.max_dd_pct != null ? st.equity.max_dd_pct : 0;
+    if (Math.abs(deepest) < 0.005) {
+        el.innerHTML = '<div class="empty"><b>No drawdown yet.</b> Equity has not gone below its high-water mark, so there is nothing to plot. ' +
+            'The line appears the first time a cycle closes below the peak.</div>';
+        return;
+    }
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:110px;display:block">' +
         '<path d="' + area + '" fill="rgba(255,93,108,.18)"/><path d="' + d + '" fill="none" stroke="#ff5d6c" stroke-width="1.6"/></svg>' +
         '<div class="rows" style="margin-top:8px">' +
