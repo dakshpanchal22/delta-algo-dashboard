@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "as_of": "2026-12-26T14:25:53+05:30",
+ "as_of": "2026-12-26T14:27:41+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
@@ -13,8 +13,8 @@
  "open_orders": [],
  "cycle": {
   "gross": {
-   "gross_notional": 126.9344142394,
-   "gross_pct": 0.11798106359742037,
+   "gross_notional": 126.88742887080001,
+   "gross_pct": 0.11793739235354093,
    "ok": true
   },
   "executed": [],
@@ -37,6 +37,21 @@
      "t": "2026-12-26T14:25:53+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T14:27:31+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T14:27:35+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T14:27:41+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ]
   },
@@ -55,6 +70,21 @@
      "t": "2026-12-26T14:25:53+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T14:27:31+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T14:27:35+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T14:27:41+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ]
   }
@@ -67,16 +97,31 @@
    "t": "2026-12-26T14:25:53+05:30",
    "inr": 100000.0,
    "error": null
+  },
+  {
+   "t": "2026-12-26T14:27:31+05:30",
+   "inr": 100000.0,
+   "error": null
+  },
+  {
+   "t": "2026-12-26T14:27:35+05:30",
+   "inr": 100000.0,
+   "error": null
+  },
+  {
+   "t": "2026-12-26T14:27:41+05:30",
+   "inr": 100000.0,
+   "error": null
   }
  ],
  "trades": [],
  "window": {
   "equity_points": 180,
   "trades": 50,
-  "equity_points_total": 1,
+  "equity_points_total": 4,
   "trades_total": 0,
   "trades_shown": 0,
-  "note": "rolling window; full history in the private repo. showing 1 of 1 cycles and 0 of 0 closed trades"
+  "note": "rolling window; full history in the private repo. showing 4 of 4 cycles and 0 of 0 closed trades"
  },
  "risk_note": "no stop-loss: position size is the exposure, so trades have no fixed R and expectancy in R is not defined for this system",
  "redacted": true
