@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "as_of": "2026-12-26T14:25:33+05:30",
+ "as_of": "2026-12-26T14:25:47+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
@@ -13,8 +13,8 @@
  "open_orders": [],
  "cycle": {
   "gross": {
-   "gross_notional": 126.91686841170001,
-   "gross_pct": 0.11796475536906366,
+   "gross_notional": 126.9344142394,
+   "gross_pct": 0.11798106359742037,
    "ok": true
   },
   "executed": [],
@@ -34,12 +34,7 @@
    "positions": [],
    "equity_series": [
     {
-     "t": "2026-12-26T14:22:28+05:30",
-     "usd": 1075.85,
-     "inr": 100000.0
-    },
-    {
-     "t": "2026-12-26T14:25:33+05:30",
+     "t": "2026-12-26T14:25:47+05:30",
      "usd": 1075.85,
      "inr": 100000.0
     }
@@ -57,29 +52,19 @@
    "positions": [],
    "equity_series": [
     {
-     "t": "2026-12-26T14:22:28+05:30",
-     "usd": 1075.85,
-     "inr": 100000.0
-    },
-    {
-     "t": "2026-12-26T14:25:33+05:30",
+     "t": "2026-12-26T14:25:47+05:30",
      "usd": 1075.85,
      "inr": 100000.0
     }
    ]
   }
  ],
- "started_at": "2026-12-26T14:22:28+05:30",
+ "started_at": "2026-12-26T14:25:47+05:30",
  "next_cycle_at": "2026-12-27T13:35:00+05:30",
  "next_cycle_kind": "daily check",
  "equity_series": [
   {
-   "t": "2026-12-26T14:22:28+05:30",
-   "inr": 100000.0,
-   "error": null
-  },
-  {
-   "t": "2026-12-26T14:25:33+05:30",
+   "t": "2026-12-26T14:25:47+05:30",
    "inr": 100000.0,
    "error": null
   }
@@ -88,10 +73,10 @@
  "window": {
   "equity_points": 180,
   "trades": 50,
-  "equity_points_total": 2,
+  "equity_points_total": 1,
   "trades_total": 0,
   "trades_shown": 0,
-  "note": "rolling window; full history in the private repo. showing 2 of 2 cycles and 0 of 0 closed trades"
+  "note": "rolling window; full history in the private repo. showing 1 of 1 cycles and 0 of 0 closed trades"
  },
  "risk_note": "no stop-loss: position size is the exposure, so trades have no fixed R and expectancy in R is not defined for this system",
  "redacted": true
