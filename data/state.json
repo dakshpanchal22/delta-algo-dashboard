@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-26T17:34:00+05:30",
+ "as_of": "2026-12-26T17:35:11+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
@@ -13,8 +13,8 @@
  "open_orders": [],
  "cycle": {
   "gross": {
-   "gross_notional": 126.85238094869999,
-   "gross_pct": 0.11790481654538822,
+   "gross_notional": 126.89665524049998,
+   "gross_pct": 0.11794596793894753,
    "ok": true
   },
   "executed": [],
@@ -68,11 +68,33 @@
      "t": "2026-12-26T17:34:00+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T17:35:04+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T17:35:11+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ],
    "position_history": [
     {
      "t": "2026-12-26T17:34:00+05:30",
+     "date": "2026-12-26",
+     "equity_usd": 1075.89,
+     "weights": {}
+    },
+    {
+     "t": "2026-12-26T17:35:04+05:30",
+     "date": "2026-12-26",
+     "equity_usd": 1075.89,
+     "weights": {}
+    },
+    {
+     "t": "2026-12-26T17:35:11+05:30",
      "date": "2026-12-26",
      "equity_usd": 1075.89,
      "weights": {}
@@ -125,11 +147,33 @@
      "t": "2026-12-26T17:34:00+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T17:35:04+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
+    },
+    {
+     "t": "2026-12-26T17:35:11+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ],
    "position_history": [
     {
      "t": "2026-12-26T17:34:00+05:30",
+     "date": "2026-12-26",
+     "equity_usd": 1075.89,
+     "weights": {}
+    },
+    {
+     "t": "2026-12-26T17:35:04+05:30",
+     "date": "2026-12-26",
+     "equity_usd": 1075.89,
+     "weights": {}
+    },
+    {
+     "t": "2026-12-26T17:35:11+05:30",
      "date": "2026-12-26",
      "equity_usd": 1075.89,
      "weights": {}
@@ -140,35 +184,99 @@
  "started_at": "2026-12-26T14:25:53+05:30",
  "decisions": [
   {
-   "book": "B",
-   "coin": "XRP",
-   "action": "place",
-   "side": "sell",
-   "lots": 32,
-   "reason": "sized",
-   "detail": "sized and planned"
+   "book": "A",
+   "coin": "BCH",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
   },
   {
-   "book": "B",
-   "coin": "LINK",
-   "action": "place",
-   "side": "sell",
-   "lots": 3,
-   "reason": "sized",
-   "detail": "sized and planned"
+   "book": "A",
+   "coin": "BTC",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
   },
   {
-   "book": "B",
+   "book": "A",
+   "coin": "DOGE",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
+  },
+  {
+   "book": "A",
    "coin": "ETH",
-   "action": "place",
-   "side": "sell",
-   "lots": 1,
-   "reason": "sized",
-   "detail": "sized and planned"
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
+  },
+  {
+   "book": "A",
+   "coin": "LINK",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
+  },
+  {
+   "book": "A",
+   "coin": "LTC",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
+  },
+  {
+   "book": "A",
+   "coin": "SOL",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
+  },
+  {
+   "book": "A",
+   "coin": "UNI",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
+  },
+  {
+   "book": "A",
+   "coin": "XRP",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "long_only",
+   "detail": "this book is long only, so a downward signal means staying in cash"
   },
   {
    "book": "B",
    "coin": "BCH",
+   "wanted": "short",
    "action": "place",
    "side": "sell",
    "lots": 11,
@@ -177,7 +285,18 @@
   },
   {
    "book": "B",
+   "coin": "BTC",
+   "wanted": "short",
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "lot_too_big",
+   "detail": "the smallest contract is larger than the position the risk rule asks for"
+  },
+  {
+   "book": "B",
    "coin": "DOGE",
+   "wanted": "short",
    "action": "place",
    "side": "sell",
    "lots": 4,
@@ -186,16 +305,8 @@
   },
   {
    "book": "B",
-   "coin": "UNI",
-   "action": "place",
-   "side": "sell",
-   "lots": 4,
-   "reason": "sized",
-   "detail": "sized and planned"
-  },
-  {
-   "book": "B",
-   "coin": "LTC",
+   "coin": "ETH",
+   "wanted": "short",
    "action": "place",
    "side": "sell",
    "lots": 1,
@@ -204,7 +315,28 @@
   },
   {
    "book": "B",
-   "coin": "BTC",
+   "coin": "LINK",
+   "wanted": "short",
+   "action": "place",
+   "side": "sell",
+   "lots": 3,
+   "reason": "sized",
+   "detail": "sized and planned"
+  },
+  {
+   "book": "B",
+   "coin": "LTC",
+   "wanted": "short",
+   "action": "place",
+   "side": "sell",
+   "lots": 1,
+   "reason": "sized",
+   "detail": "sized and planned"
+  },
+  {
+   "book": "B",
+   "coin": "SOL",
+   "wanted": "short",
    "action": "skip",
    "side": null,
    "lots": 0,
@@ -213,12 +345,23 @@
   },
   {
    "book": "B",
-   "coin": "SOL",
-   "action": "skip",
-   "side": null,
-   "lots": 0,
-   "reason": "lot_too_big",
-   "detail": "the smallest contract is larger than the position the risk rule asks for"
+   "coin": "UNI",
+   "wanted": "short",
+   "action": "place",
+   "side": "sell",
+   "lots": 4,
+   "reason": "sized",
+   "detail": "sized and planned"
+  },
+  {
+   "book": "B",
+   "coin": "XRP",
+   "wanted": "short",
+   "action": "place",
+   "side": "sell",
+   "lots": 32,
+   "reason": "sized",
+   "detail": "sized and planned"
   }
  ],
  "market": {
@@ -14417,16 +14560,26 @@
    "t": "2026-12-26T17:34:00+05:30",
    "inr": 100000.0,
    "error": null
+  },
+  {
+   "t": "2026-12-26T17:35:04+05:30",
+   "inr": 100000.0,
+   "error": null
+  },
+  {
+   "t": "2026-12-26T17:35:11+05:30",
+   "inr": 100000.0,
+   "error": null
   }
  ],
  "trades": [],
  "window": {
   "equity_points": 180,
   "trades": 50,
-  "equity_points_total": 7,
+  "equity_points_total": 9,
   "trades_total": 0,
   "trades_shown": 0,
-  "note": "rolling window; full history in the private repo. showing 7 of 7 cycles and 0 of 0 closed trades"
+  "note": "rolling window; full history in the private repo. showing 9 of 9 cycles and 0 of 0 closed trades"
  },
  "risk_note": "no stop-loss: position size is the exposure, so trades have no fixed R and expectancy in R is not defined for this system",
  "redacted": true
