@@ -1,20 +1,20 @@
 {
  "schema_version": 2,
- "as_of": "2026-12-26T14:16:17+05:30",
+ "as_of": "2026-12-26T14:25:33+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
-  "usd": 107.59,
-  "inr": 10000.49,
-  "peak_usd": 107.59,
+  "usd": 1075.89,
+  "inr": 100003.98,
+  "peak_usd": 1075.89,
   "drawdown_pct": 0.0
  },
  "positions": [],
  "open_orders": [],
  "cycle": {
   "gross": {
-   "gross_notional": 12.559835760000002,
-   "gross_pct": 0.11673924604709462,
+   "gross_notional": 126.91686841170001,
+   "gross_pct": 0.11796475536906366,
    "ok": true
   },
   "executed": [],
@@ -26,30 +26,22 @@
    "id": "A",
    "label": "long-only trend",
    "long_only": true,
-   "capital_inr": 10000.0,
+   "capital_inr": 100000.0,
    "started_at": null,
-   "equity_usd": 107.58,
+   "equity_usd": 1075.85,
+   "equity_inr": 99996.47,
+   "fx_usdinr": 92.9465,
    "positions": [],
    "equity_series": [
     {
-     "t": "2026-12-26T14:13:10+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
+     "t": "2026-12-26T14:22:28+05:30",
+     "usd": 1075.85,
+     "inr": 100000.0
     },
     {
-     "t": "2026-12-26T14:13:15+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
-    },
-    {
-     "t": "2026-12-26T14:13:22+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
-    },
-    {
-     "t": "2026-12-26T14:16:17+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
+     "t": "2026-12-26T14:25:33+05:30",
+     "usd": 1075.85,
+     "inr": 100000.0
     }
    ]
   },
@@ -57,55 +49,38 @@
    "id": "B",
    "label": "long-and-short trend",
    "long_only": false,
-   "capital_inr": 10000.0,
+   "capital_inr": 100000.0,
    "started_at": null,
-   "equity_usd": 107.58,
+   "equity_usd": 1075.85,
+   "equity_inr": 99996.47,
+   "fx_usdinr": 92.9465,
    "positions": [],
    "equity_series": [
     {
-     "t": "2026-12-26T14:13:10+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
+     "t": "2026-12-26T14:22:28+05:30",
+     "usd": 1075.85,
+     "inr": 100000.0
     },
     {
-     "t": "2026-12-26T14:13:15+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
-    },
-    {
-     "t": "2026-12-26T14:13:22+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
-    },
-    {
-     "t": "2026-12-26T14:16:17+05:30",
-     "usd": 107.58,
-     "inr": 10000.0
+     "t": "2026-12-26T14:25:33+05:30",
+     "usd": 1075.85,
+     "inr": 100000.0
     }
    ]
   }
  ],
- "started_at": "2026-12-26T14:12:23+05:30",
+ "started_at": "2026-12-26T14:22:28+05:30",
  "next_cycle_at": "2026-12-27T13:35:00+05:30",
+ "next_cycle_kind": "daily check",
  "equity_series": [
   {
-   "t": "2026-12-26T14:12:23+05:30",
-   "inr": 10000.0,
+   "t": "2026-12-26T14:22:28+05:30",
+   "inr": 100000.0,
    "error": null
   },
   {
-   "t": "2026-12-26T14:13:15+05:30",
-   "inr": 10000.0,
-   "error": null
-  },
-  {
-   "t": "2026-12-26T14:13:22+05:30",
-   "inr": 10000.0,
-   "error": null
-  },
-  {
-   "t": "2026-12-26T14:16:17+05:30",
-   "inr": 10000.0,
+   "t": "2026-12-26T14:25:33+05:30",
+   "inr": 100000.0,
    "error": null
   }
  ],
@@ -113,9 +88,10 @@
  "window": {
   "equity_points": 180,
   "trades": 50,
-  "equity_points_total": 4,
+  "equity_points_total": 2,
   "trades_total": 0,
-  "note": "rolling window; full history in the private repo. showing the last 180 cycles and the last 50 closed trades"
+  "trades_shown": 0,
+  "note": "rolling window; full history in the private repo. showing 2 of 2 cycles and 0 of 0 closed trades"
  },
  "risk_note": "no stop-loss: position size is the exposure, so trades have no fixed R and expectancy in R is not defined for this system",
  "redacted": true
