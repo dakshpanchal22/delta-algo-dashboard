@@ -478,7 +478,7 @@ function renderOverview(s) {
         ['Open P&L', inr(openPnl), cls(openPnl), s.books.reduce((a, b) => a + b.positions.length, 0) + ' positions'],
         ['Realised', inr(realised), cls(realised), nTrades + ' closed trades'],
         ['Best book', bestBookLabel(s), '', 'by return since start'],
-        ['Next cycle', next, '', 'weekly, 13:35 IST'],
+        ['Next cycle', next, '', 'published by the bot'],
     ];
     document.getElementById('kpis').innerHTML = kpis.map(([l, v, c, n]) => '<div class="kpi"><div class="lbl">' + esc(l) + '</div><div class="val ' + c + '">' + esc(v) + '</div><div class="note">' + esc(n) + '</div></div>').join('');
     renderCompare(s);
@@ -575,9 +575,16 @@ function multiChart(series, base) {
         return '';
     const main = series.filter((s) => !s.dash).flatMap((s) => s.pts);
     const xs = all.map((p) => p.t);
-    const ys = (main.length ? main : all).map((p) => p.v);
+    let ys = (main.length ? main : all).map((p) => p.v);
     const x0 = Math.min(...xs), x1 = Math.max(...xs);
     let y0 = Math.min(...ys, base), y1 = Math.max(...ys, base);
+    // a book sitting in cash draws a flat line; if the books are flat, scale to the benchmark
+    // so the chart still means something instead of clipping it into vertical stripes
+    if (y1 - y0 < 0.6) {
+        ys = all.map((p) => p.v);
+        y0 = Math.min(...ys, base);
+        y1 = Math.max(...ys, base);
+    }
     if (y1 - y0 < 1e-9) {
         y0 -= 1;
         y1 += 1;
@@ -592,9 +599,10 @@ function multiChart(series, base) {
         return '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.dash ? 1.4 : 2) + '"' +
             (s.dash ? ' stroke-dasharray="3 3"' : '') + ' stroke-linejoin="round"/>';
     }).join('');
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:170px;display:block">' +
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:170px;display:block;overflow:hidden">' +
+        '<defs><clipPath id="cp"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>' +
         '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + Y(base).toFixed(1) + '" y2="' + Y(base).toFixed(1) + '" stroke="#26313f" stroke-width="1" stroke-dasharray="4 4"/>' +
-        paths + '</svg>';
+        '<g clip-path="url(#cp)">' + paths + '</g></svg>';
 }
 function renderBookCards(s) {
     const el = document.getElementById('bookCards');
@@ -614,7 +622,7 @@ function renderBookCards(s) {
         }).join('');
         return '<div class="book">' +
             '<header><span class="bookmark" style="background:' + BOOK_COLORS[i % BOOK_COLORS.length] + '"></span>' +
-            '<h3>' + esc(b.label) + '</h3><div class="spacer"></div>' + state + '</header>' +
+            '<h3>' + esc(b.id) + ' · ' + esc(b.label) + '</h3><div class="spacer"></div>' + state + '</header>' +
             '<div class="body">' +
             '<div class="rows">' +
             '<div class="row"><span class="k">Equity</span><span class="v bignum">' + inr(b.equityInr) + '</span></div>' +
