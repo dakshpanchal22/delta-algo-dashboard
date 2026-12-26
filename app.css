@@ -33,9 +33,8 @@
   .chip.sample{border-color:rgba(90,169,255,.45);color:var(--blue)} .chip.sample .dot{background:var(--blue)}
 
   /* tabs */
-  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;padding:9px 10px;border-radius:9px;font-size:12px;letter-spacing:.04em;color:var(--muted);
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}
+  .tab{flex:1 0 29%;padding:9px 8px;border-radius:9px;font-size:11.5px;text-align:center;letter-spacing:.04em;color:var(--muted);
     border:1px solid transparent;min-height:38px}
   .tab.on{background:#131b26;border-color:var(--line2);color:var(--text);font-weight:600}
 
@@ -184,6 +183,8 @@
   .hide{display:none!important}
 
   @media (min-width:820px){
+    .tabs{flex-wrap:nowrap}
+    .tab{flex:0 0 auto;padding:9px 14px}
     .grid.two{grid-template-columns:1fr 1fr}
     .grid.wide{grid-template-columns:1.3fr 1fr}
     .kpis{grid-template-columns:repeat(4,1fr)}
@@ -191,7 +192,16 @@
     .tlrow{grid-template-columns:1.4fr 1fr auto}
     .sheet .panel{left:50%;right:auto;bottom:auto;top:8vh;transform:translateX(-50%);width:640px;border-radius:14px;border:1px solid var(--line2)}
   }
+  .rep table{font-size:9.5px;width:100%}
+  .rep td,.rep th{padding:5px 5px;white-space:normal}
+  .rep td:first-child,.rep th:first-child{padding-left:5px}
+  .rep .scroll{overflow:visible}
+  @page{size:A4;margin:12mm}
   @media print{
+    .rep{font-size:9.5pt;padding:0}
+    .rep table{font-size:8pt}
+    .rep .scroll{overflow:visible}
+    .banner{display:none!important}
     body{background:#fff;color:#000;padding:0}
     .head,.tabs,.controls,footer,.noprint{display:none!important}
     .card{border:0}

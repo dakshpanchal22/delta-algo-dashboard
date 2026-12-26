@@ -52,6 +52,7 @@ function ago(ms) {
     return d + 'd' + (h % 24 ? ' ' + (h % 24) + 'h' : '') + ' ago';
 }
 const dayKeyOf = (t) => new Date(t + IST_MS).toISOString().slice(0, 10);
+const fin = (v) => v != null && isFinite(Number(v));
 const numOf = (v, d = 0) => (v == null || !isFinite(Number(v)) ? d : Number(v));
 function parseTime(v) {
     if (v == null)
@@ -523,12 +524,9 @@ function renderCompare(s) {
             '<td><span class="bookmark" style="background:' + BOOK_COLORS[i % BOOK_COLORS.length] + '"></span> <b>' + esc(b.id) + '</b> <span class="dim">' + esc(b.label.replace(/^Book\s*[A-Z]\s*·?\s*/i, '')) + '</span></td>' +
             '<td class="n">' + inr(b.equityInr, 0) + '</td>' +
             '<td class="n ' + cls(bookReturn(b)) + '">' + pct(bookReturn(b)) + '</td>' +
-            '<td class="n ' + cls(st && st.equity ? st.equity.max_dd_pct : null) + '">' + pct(st && st.equity ? st.equity.max_dd_pct : null) + '</td>' +
-            '<td class="n">' + (t ? t.n : 0) + '</td>' +
-            '<td class="n">' + (t && isFinite(t.win_rate) ? t.win_rate.toFixed(0) + '%' : '—') + '</td>' +
-            '<td class="n ' + cls(t ? t.expectancy : null) + '">' + (t && t.n ? inr(t.expectancy) : '—') + '</td></tr>';
+            '<td class="n ' + cls(st && st.equity ? st.equity.max_dd_pct : null) + '">' + pct(st && st.equity ? st.equity.max_dd_pct : null) + '</td></tr>';
     }).join('');
-    tableEl.innerHTML = '<div class="scroll"><table class="cmp"><thead><tr><th>Book</th><th>Equity</th><th>Return</th><th>Max DD</th><th>Trades</th><th>Win</th><th>Per trade</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    tableEl.innerHTML = '<div class="scroll"><table class="cmp"><thead><tr><th>Book</th><th>Equity</th><th>Return</th><th>Max DD</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
     // the gap
     const withSeries = s.books.filter((b) => b.equitySeries.length >= 2);
     let verdict = '';
@@ -539,8 +537,7 @@ function renderCompare(s) {
             const gap = ra - rb;
             const lead = gap >= 0 ? a : b, trail = gap >= 0 ? b : a;
             verdict = '<b>' + esc(lead.id) + ' is ' + Math.abs(gap).toFixed(2) + ' pp ahead of ' + esc(trail.id) + '.</b> ' +
-                'On ' + Math.round(Math.max(...a.equitySeries.map((p) => p.t)) - Math.min(...a.equitySeries.map((p) => p.t)) > 0 ? daysBetween(a) : 0) +
-                ' days that gap is far inside the noise: at a Sharpe near 0.5 two systems need hundreds of trades before a difference between them means anything. ' +
+                'Over ' + daysBetween(a) + ' days that gap is far inside the noise: at a Sharpe near 0.5 two systems need hundreds of trades before a difference between them means anything. ' +
                 'Watch whether each book does what it says — A in cash when there is no uptrend, B short when the trend is down — not which one is ahead this week.';
         }
     }
@@ -596,7 +593,7 @@ function renderBookCards(s) {
             const up = numOf(p.upnl_usd) * s.fx;
             return '<tr><td><b>' + esc(p.coin) + '</b> <span class="side ' + (String(p.side).toLowerCase() === 'short' ? 'short' : 'long') + '">' + esc(p.side) + '</span></td>' +
                 '<td class="n">' + num(p.lots, 0) + '</td><td class="n">' + num(p.entry_price, 6) + '</td>' +
-                '<td class="n">' + num(p.current_price, 6) + '</td><td class="n ' + cls(up) + '">' + inr(up) + '</td></tr>';
+                '<td class="n ' + cls(up) + '">' + inr(up) + '</td></tr>';
         }).join('');
         return '<div class="book">' +
             '<header><span class="bookmark" style="background:' + BOOK_COLORS[i % BOOK_COLORS.length] + '"></span>' +
@@ -613,7 +610,7 @@ function renderBookCards(s) {
                     (b.longOnly
                         ? 'This book only ever goes long, so when the trend is down it holds nothing and waits. A flat line here is the system working, not a system that stopped.'
                         : 'No position is open in this book right now.') + '</div>'
-                : '<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Coin</th><th>Lots</th><th>Entry</th><th>Now</th><th>Open</th></tr></thead><tbody>' + posRows + '</tbody></table></div>') +
+                : '<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Coin</th><th>Lots</th><th>Entry</th><th>Open</th></tr></thead><tbody>' + posRows + '</tbody></table></div>') +
             '</div></div>';
     }).join('');
 }
@@ -938,7 +935,7 @@ function renderStats(s) {
             ['Win rate', t.win_rate.toFixed(1) + '%', '', t.wins + ' of ' + t.n],
             ['Average win', inr(t.avg_win), 'up', 'when right'],
             ['Average loss', inr(t.avg_loss), 'down', 'when wrong'],
-            ['Profit factor', isFinite(t.profit_factor) ? t.profit_factor.toFixed(2) : '—', '', 'gross win / gross loss'],
+            ['Profit factor', fin(t.profit_factor) ? t.profit_factor.toFixed(2) : '—', '', 'gross win / gross loss'],
             ['Expectancy', inr(t.expectancy), cls(t.expectancy), num(t.expectancy_vs_avg_loss) + ' × average loss'],
             ['Largest win', inr(t.largest_win), 'up', ''],
             ['Largest loss', inr(t.largest_loss), 'down', ''],
@@ -989,7 +986,7 @@ function renderUnderwater(st) {
         '<div class="rows" style="margin-top:8px">' +
         '<div class="row"><span class="k">Deepest</span><span class="v down">' + pct(st.equity.max_dd_pct) + '</span></div>' +
         eps.slice(0, 4).map((e) => '<div class="row"><span class="k dim">' + istDate(new Date(e.peak_t), false) + ' → ' +
-            istDate(new Date(e.trough_t), false) + (isFinite(e.recover_t) ? ' · recovered ' + istDate(new Date(e.recover_t), false) : ' · still under') +
+            istDate(new Date(e.trough_t), false) + (fin(e.recover_t) ? ' · recovered ' + istDate(new Date(e.recover_t), false) : ' · still under') +
             '</span><span class="v">' + pct(e.depth_pct) + '</span></div>').join('') +
         '</div>';
 }
@@ -1002,9 +999,9 @@ function renderRolling(st) {
     el.innerHTML = '<div class="scroll"><table><thead><tr><th>Window</th><th>Trades</th><th>Net</th><th>Win</th><th>Per trade</th><th>PF</th></tr></thead><tbody>' +
         st.rolling.map((r) => '<tr><td>last ' + r.k + '</td><td class="n">' + r.n + '</td>' +
             '<td class="n ' + cls(r.net) + '">' + inr(r.net) + '</td>' +
-            '<td class="n">' + (isFinite(r.win_rate) ? r.win_rate.toFixed(0) + '%' : '—') + '</td>' +
+            '<td class="n">' + (fin(r.win_rate) ? r.win_rate.toFixed(0) + '%' : '—') + '</td>' +
             '<td class="n ' + cls(r.expectancy) + '">' + (r.n ? inr(r.expectancy) : '—') + '</td>' +
-            '<td class="n">' + (isFinite(r.profit_factor) ? r.profit_factor.toFixed(2) : '—') + '</td></tr>').join('') +
+            '<td class="n">' + (fin(r.profit_factor) ? r.profit_factor.toFixed(2) : '—') + '</td></tr>').join('') +
         '</tbody></table></div>';
 }
 function renderGroup(id, rows) {
@@ -1015,10 +1012,10 @@ function renderGroup(id, rows) {
     }
     el.innerHTML = '<div class="scroll"><table><thead><tr><th>Group</th><th>Trades</th><th>Win</th><th>Net</th><th>Per trade</th><th>PF</th></tr></thead><tbody>' +
         rows.map((r) => '<tr><td>' + esc(r.label) + '</td><td class="n">' + r.n + '</td>' +
-            '<td class="n">' + (isFinite(r.win_rate) ? r.win_rate.toFixed(0) + '%' : '—') + '</td>' +
+            '<td class="n">' + (fin(r.win_rate) ? r.win_rate.toFixed(0) + '%' : '—') + '</td>' +
             '<td class="n ' + cls(r.net) + '">' + inr(r.net) + '</td>' +
             '<td class="n ' + cls(r.avg) + '">' + inr(r.avg) + '</td>' +
-            '<td class="n">' + (isFinite(r.profit_factor) ? r.profit_factor.toFixed(2) : '—') + '</td></tr>').join('') +
+            '<td class="n">' + (fin(r.profit_factor) ? r.profit_factor.toFixed(2) : '—') + '</td></tr>').join('') +
         '</tbody></table></div>';
 }
 function renderCosts(st) {
@@ -1031,10 +1028,10 @@ function renderCosts(st) {
     const rows = [
         ['Fees paid', inr(t.total_fees), 'measured on every fill'],
         ['Funding paid or received', inr(t.total_funding), 'carried while a position is open'],
-        ['Costs as a share of gross', isFinite(t.cost_drag_pct) ? t.cost_drag_pct.toFixed(1) + '%' : '—', 'of the profit before costs'],
+        ['Costs as a share of gross', fin(t.cost_drag_pct) ? t.cost_drag_pct.toFixed(1) + '%' : '—', 'of the profit before costs'],
         ['Turnover', inr(t.turnover, 0), 'total notional traded'],
         ['Average position', inr(t.avg_notional, 0), 'per trade'],
-        ['Time in market', isFinite(t.time_in_market_pct) ? t.time_in_market_pct.toFixed(0) + '%' : '—', 'share of the window holding something'],
+        ['Time in market', fin(t.time_in_market_pct) ? t.time_in_market_pct.toFixed(0) + '%' : '—', 'share of the window holding something'],
     ];
     el.innerHTML = rows.map(([k, v, sub]) => '<div class="row"><span class="k">' + esc(k) + ' <span class="dim">· ' + esc(sub) + '</span></span><span class="v">' + esc(v) + '</span></div>').join('');
 }
@@ -1102,7 +1099,9 @@ function renderModel() {
                 return '<div class="row"><span class="k">' + esc(b.id) + ' against that</span><span class="v ' + cls(gap) + '">' +
                     (gap == null ? '—' : (gap >= 0 ? '+' : '−') + Math.abs(gap).toFixed(2) + ' pp') + '</span></div>';
             }).join('') + '</div>' +
-            '<div class="verdict">In a market that went up, doing nothing would have paid. That comparison is here so a profitable month is not mistaken for a working system.</div>';
+            '<div class="verdict">' + (btcPct >= 0
+            ? 'In a market that went up, doing nothing would have paid. That comparison is here so a profitable month is not mistaken for a working system.'
+            : 'The market fell over this window, so holding would have lost money. Beating that is not an edge by itself: the question is whether the book made money on its own or only lost less than the thing it is measured against.') + '</div>';
     }
     else {
         document.getElementById('benchHint').textContent = 'not available';
@@ -1159,29 +1158,27 @@ function renderReport() {
         new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) +
         ' from ' + trades.length + ' closed trades</div>' +
         '<h2>The month</h2>' +
-        '<table><thead><tr><th>Book</th><th>Trades</th><th>Win rate</th><th>Net</th><th>Costs</th><th>Equity at end</th><th>Return on capital</th></tr></thead><tbody>' +
+        '<div class="scroll"><table><thead><tr><th>Book</th><th>Trades</th><th>Win</th><th>Net</th><th>Return</th></tr></thead><tbody>' +
         perBook.map((p) => '<tr><td>' + esc(p.b.label) + '</td><td>' + p.ts.length + '</td>' +
             '<td>' + (p.ts.length ? Math.round((p.wins / p.ts.length) * 100) + '%' : '—') + '</td>' +
-            '<td class="' + cls(p.net) + '">' + inr(p.net) + '</td><td>' + inr(p.costs) + '</td>' +
-            '<td>' + inr(p.b.equityInr) + '</td><td class="' + cls(bookReturn(p.b)) + '">' + pct(bookReturn(p.b)) + '</td></tr>').join('') +
+            '<td class="' + cls(p.net) + '">' + inr(p.net) + '</td>' +
+            '<td class="' + cls(bookReturn(p.b)) + '">' + pct(bookReturn(p.b)) + '</td></tr>').join('') +
         '<tr><td><b>Both</b></td><td>' + trades.length + '</td><td>' + (trades.length ? Math.round((trades.filter((t) => t.pnl > 0).length / trades.length) * 100) + '%' : '—') + '</td>' +
-        '<td class="' + cls(totalNet) + '"><b>' + inr(totalNet) + '</b></td><td>' + inr(perBook.reduce((a, p) => a + p.costs, 0)) + '</td>' +
-        '<td><b>' + inr(s.books.reduce((a, b) => a + b.equityInr, 0)) + '</b></td><td>—</td></tr>' +
-        '</tbody></table>' +
+        '<td class="' + cls(totalNet) + '"><b>' + inr(totalNet) + '</b></td><td>—</td></tr>' +
+        '</tbody></table></div>' +
         '<h2>The trades</h2>' +
-        '<table><thead><tr><th>Closed</th><th>Book</th><th>Coin</th><th>Side</th><th>Lots</th><th>Entry</th><th>Exit</th><th>Held</th><th>Costs</th><th>Realised</th></tr></thead><tbody>' +
-        trades.map((t) => '<tr><td>' + istDate(new Date(t.tExit), false) + '</td><td>' + esc(t.book) + '</td><td>' + esc(t.coin) + '</td>' +
-            '<td>' + (t.side > 0 ? 'long' : 'short') + '</td><td>' + num(t.lots, 0) + '</td><td>' + num(t.entry, 6) + '</td>' +
-            '<td>' + num(t.exit, 6) + '</td><td>' + heldText(t.hold) + '</td><td>' + inr(t.fees + t.funding) + '</td>' +
+        '<div class="scroll"><table><thead><tr><th>Closed</th><th>Coin</th><th>Side</th><th>Lots</th><th>Entry</th><th>Realised</th></tr></thead><tbody>' +
+        trades.map((t) => '<tr><td>' + istDate(new Date(t.tExit), false) + '</td><td>' + esc(t.coin) + ' <span class="dim">' + esc(t.book) + '</span></td>' +
+            '<td>' + (t.side > 0 ? 'long' : 'short') + '</td><td>' + num(t.lots, 0) + '</td><td>' + num(t.entry, 4) + '</td>' +
             '<td class="' + cls(t.pnl) + '">' + inr(t.pnl) + '</td></tr>').join('') +
-        '</tbody></table>' +
+        '</tbody></table></div>' +
         '<h2>Equity and drawdown</h2>' +
-        '<table><thead><tr><th>Book</th><th>Equity now</th><th>Peak</th><th>Worst drawdown</th><th>Since start</th></tr></thead><tbody>' +
+        '<div class="scroll"><table><thead><tr><th>Book</th><th>Equity now</th><th>Peak</th><th>Worst drawdown</th><th>Since start</th></tr></thead><tbody>' +
         s.books.map((b) => {
             const eq = b.stats && b.stats.equity;
             return '<tr><td>' + esc(b.label) + '</td><td>' + inr(b.equityInr) + '</td><td>' + (eq ? inr(eq.peak) : '—') + '</td>' +
                 '<td>' + (eq ? pct(eq.max_dd_pct) : '—') + '</td><td>' + pct(bookReturn(b)) + '</td></tr>';
-        }).join('') + '</tbody></table>' +
+        }).join('') + '</tbody></table></div>' +
         '<h2>Against the benchmark</h2>' +
         '<p class="muted">Holding BTC over the same window: ' + (btcWindow == null ? 'not available' : pct(btcWindow)) +
         '. Both books are measured against the same published backtest: Sharpe ' + MODEL.oosSharpe.toFixed(2) + ', ' + MODEL.oosCagr.toFixed(1) +
