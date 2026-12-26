@@ -103,6 +103,7 @@ function callCore(fn, input) {
 let snap = null;
 let lastGood = null;
 let statBookId = '';
+let snapSrc = '';
 let notes = {};
 function loadNotes() {
     try {
@@ -374,20 +375,36 @@ function showTab(name) {
         renderModel();
     window.scrollTo({ top: 0 });
 }
+async function fetchSnap() {
+    const override = new URLSearchParams(location.search).get('src');
+    const list = override ? [override] : ['data/state.json', 'state.json'];
+    let lastErr = new Error('no snapshot found');
+    for (const src of list) {
+        try {
+            const res = await fetch(src + (src.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok)
+                throw new Error('HTTP ' + res.status + ' on ' + src);
+            const raw = await res.json();
+            if (!raw || !raw.as_of)
+                throw new Error(src + ' has no as_of');
+            snapSrc = src;
+            return { raw, src };
+        }
+        catch (e) {
+            lastErr = e;
+        }
+    }
+    throw lastErr;
+}
 async function load() {
     let raw;
     try {
-        const res = await fetch(SNAPSHOT + (SNAPSHOT.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok)
-            throw new Error('HTTP ' + res.status);
-        raw = await res.json();
-        if (!raw || !raw.as_of)
-            throw new Error('snapshot has no as_of');
+        raw = (await fetchSnap()).raw;
     }
     catch (e) {
         document.getElementById('banners').innerHTML = '';
         setChip('broken', 'broken');
-        banner('broken', 'broken', '<b>The snapshot did not load.</b> The file the bot publishes could not be read (' + esc(e.message) +
+        banner('broken', 'broken', '<b>The snapshot did not load.</b> The bot publishes it at data/state.json and the page also accepts state.json; neither could be read (' + esc(e.message) +
             '). This is not a late cycle: the data itself failed. Anything below is the last snapshot that did load, not today.');
         if (lastGood)
             renderAll(lastGood);
