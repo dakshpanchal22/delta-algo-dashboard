@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-27T13:37:19+05:30",
+ "as_of": "2026-12-27T13:37:18+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
@@ -12,11 +12,13 @@
  "positions": [],
  "open_orders": [],
  "cycle": {
-  "gross": null,
+  "gross": {
+   "gross_notional": 123.3393109299,
+   "gross_pct": 0.11464550772110144,
+   "ok": true
+  },
   "executed": [],
-  "errors": [
-   "ss\": {\n  \"gross_notional\": 123.3393109299,\n  \"gross_pct\": 0.11464550772110144,\n  \"ok\": true\n },\n \"dry_run\": true,\n \"venue\": null\n}\nsnapshot written: 0 positions, 9 decisions\npublic snapshot: 160811 bytes, keys ['as_of', 'books', 'cycle', 'decisions', 'dry_run', 'equity', 'equity_series', 'history', "
-  ]
+  "errors": []
  },
  "history": [],
  "books": [
@@ -14595,11 +14597,6 @@
    "t": "2026-12-27T13:37:18+05:30",
    "inr": 100000.0,
    "error": null
-  },
-  {
-   "t": "2026-12-27T13:37:19+05:30",
-   "inr": 100000.0,
-   "error": "ss\": {\n  \"gross_notional\": 123.3393109299,\n  \"gross_pct\": 0.11464550772110144,\n  \"ok\": true\n },\n \"dry_run\": true,\n \"venue\": null\n}\nsnapshot written: 0 positions, 9 decisions\npublic snapshot: 160811 bytes, keys ['as_of', 'books', 'cycle', 'decisions', 'dry_run', 'equity', 'equity_series', 'history', "
   }
  ],
  "trades": [],
