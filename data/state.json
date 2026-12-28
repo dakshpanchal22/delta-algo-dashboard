@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-28T13:47:31+05:30",
+ "as_of": "2026-12-28T13:59:34+05:30",
  "venue": "demo.delta.exchange",
  "dry_run": false,
  "equity": {
@@ -29,8 +29,8 @@
    "capital_inr": 100000.0,
    "started_at": null,
    "equity_usd": 1075.89,
-   "equity_inr": 100055.17,
-   "fx_usdinr": 92.9976,
+   "equity_inr": 100057.77,
+   "fx_usdinr": 93.0,
    "funding_accrued_usd": {},
    "positions": [],
    "equity_series": [
@@ -139,12 +139,29 @@
    "label": "long-and-short trend",
    "long_only": false,
    "capital_inr": 100000.0,
-   "started_at": null,
-   "equity_usd": 1075.89,
-   "equity_inr": 100055.17,
-   "fx_usdinr": 92.9976,
+   "started_at": "2026-12-28T13:59:27+05:30",
+   "equity_usd": 1075.78,
+   "equity_inr": 100047.54,
+   "fx_usdinr": 93.0,
    "funding_accrued_usd": {},
-   "positions": [],
+   "positions": [
+    {
+     "coin": "XRP",
+     "lots": -37,
+     "entry_price": 0.766,
+     "current_price": 0.76564527,
+     "notional_usd": 28.3289,
+     "upnl_usd": 0.0131
+    },
+    {
+     "coin": "DOGE",
+     "lots": -5,
+     "entry_price": 0.04676,
+     "current_price": 0.04692225,
+     "notional_usd": 23.4611,
+     "upnl_usd": -0.0811
+    }
+   ],
    "equity_series": [
     {
      "t": "2026-12-26T14:25:53+05:30",
@@ -205,6 +222,11 @@
      "t": "2026-12-28T13:47:31+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-28T13:59:27+05:30",
+     "usd": 1075.78,
+     "inr": 99993.67
     }
    ],
    "position_history": [
@@ -243,6 +265,15 @@
      "date": "2026-12-28",
      "equity_usd": 1075.89,
      "weights": {}
+    },
+    {
+     "t": "2026-12-28T13:59:27+05:30",
+     "date": "2026-12-28",
+     "equity_usd": 1075.78,
+     "weights": {
+      "XRP": -0.026333,
+      "DOGE": -0.021808
+     }
     }
    ]
   }
