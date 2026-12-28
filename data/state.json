@@ -1,20 +1,20 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-27T13:37:30+05:30",
- "venue": "demo.delta.exchange (read only)",
- "dry_run": true,
+ "as_of": "2026-12-28T13:47:31+05:30",
+ "venue": "demo.delta.exchange",
+ "dry_run": false,
  "equity": {
-  "usd": 1075.83,
-  "inr": 99998.4,
-  "peak_usd": 1075.83,
+  "usd": 1075.3,
+  "inr": 100002.9,
+  "peak_usd": 1075.3,
   "drawdown_pct": 0.0
  },
  "positions": [],
  "open_orders": [],
  "cycle": {
   "gross": {
-   "gross_notional": 123.3497913882,
-   "gross_pct": 0.1146552494445949,
+   "gross_notional": 96.83901613820002,
+   "gross_pct": 0.09005794634628628,
    "ok": true
   },
   "executed": [],
@@ -29,8 +29,8 @@
    "capital_inr": 100000.0,
    "started_at": null,
    "equity_usd": 1075.89,
-   "equity_inr": 100005.39,
-   "fx_usdinr": 92.9513,
+   "equity_inr": 100055.17,
+   "fx_usdinr": 92.9976,
    "funding_accrued_usd": {},
    "positions": [],
    "equity_series": [
@@ -88,6 +88,11 @@
      "t": "2026-12-27T13:37:29+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-28T13:47:31+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ],
    "position_history": [
@@ -118,6 +123,12 @@
     {
      "t": "2026-12-27T13:37:29+05:30",
      "date": "2026-12-27",
+     "equity_usd": 1075.89,
+     "weights": {}
+    },
+    {
+     "t": "2026-12-28T13:47:31+05:30",
+     "date": "2026-12-28",
      "equity_usd": 1075.89,
      "weights": {}
     }
@@ -130,8 +141,8 @@
    "capital_inr": 100000.0,
    "started_at": null,
    "equity_usd": 1075.89,
-   "equity_inr": 100005.39,
-   "fx_usdinr": 92.9513,
+   "equity_inr": 100055.17,
+   "fx_usdinr": 92.9976,
    "funding_accrued_usd": {},
    "positions": [],
    "equity_series": [
@@ -189,6 +200,11 @@
      "t": "2026-12-27T13:37:29+05:30",
      "usd": 1075.89,
      "inr": 100003.79
+    },
+    {
+     "t": "2026-12-28T13:47:31+05:30",
+     "usd": 1075.89,
+     "inr": 100003.79
     }
    ],
    "position_history": [
@@ -219,6 +235,12 @@
     {
      "t": "2026-12-27T13:37:29+05:30",
      "date": "2026-12-27",
+     "equity_usd": 1075.89,
+     "weights": {}
+    },
+    {
+     "t": "2026-12-28T13:47:31+05:30",
+     "date": "2026-12-28",
      "equity_usd": 1075.89,
      "weights": {}
     }
@@ -323,7 +345,7 @@
    "wanted": "short",
    "action": "place",
    "side": "sell",
-   "lots": 11,
+   "lots": 14,
    "reason": "sized",
    "detail": "sized and planned"
   },
@@ -343,7 +365,7 @@
    "wanted": "short",
    "action": "place",
    "side": "sell",
-   "lots": 4,
+   "lots": 5,
    "reason": "sized",
    "detail": "sized and planned"
   },
@@ -351,11 +373,11 @@
    "book": "B",
    "coin": "ETH",
    "wanted": "short",
-   "action": "place",
-   "side": "sell",
-   "lots": 1,
-   "reason": "sized",
-   "detail": "sized and planned"
+   "action": "skip",
+   "side": null,
+   "lots": 0,
+   "reason": "lot_too_big",
+   "detail": "the smallest contract is larger than the position the risk rule asks for"
   },
   {
    "book": "B",
@@ -363,7 +385,7 @@
    "wanted": "short",
    "action": "place",
    "side": "sell",
-   "lots": 3,
+   "lots": 1,
    "reason": "sized",
    "detail": "sized and planned"
   },
@@ -373,7 +395,7 @@
    "wanted": "short",
    "action": "place",
    "side": "sell",
-   "lots": 1,
+   "lots": 2,
    "reason": "sized",
    "detail": "sized and planned"
   },
@@ -393,7 +415,7 @@
    "wanted": "short",
    "action": "place",
    "side": "sell",
-   "lots": 3,
+   "lots": 1,
    "reason": "sized",
    "detail": "sized and planned"
   },
@@ -403,7 +425,7 @@
    "wanted": "short",
    "action": "place",
    "side": "sell",
-   "lots": 32,
+   "lots": 37,
    "reason": "sized",
    "detail": "sized and planned"
   }
@@ -14567,8 +14589,8 @@
    }
   ]
  },
- "next_cycle_at": "2026-12-28T13:35:00+05:30",
- "next_cycle_kind": "weekly rebalance",
+ "next_cycle_at": "2026-12-29T13:35:00+05:30",
+ "next_cycle_kind": "daily check",
  "equity_series": [
   {
    "t": "2026-12-26T14:25:53+05:30",
@@ -14624,16 +14646,21 @@
    "t": "2026-12-27T13:37:30+05:30",
    "inr": 100000.0,
    "error": null
+  },
+  {
+   "t": "2026-12-28T13:47:31+05:30",
+   "inr": 100000.0,
+   "error": null
   }
  ],
  "trades": [],
  "window": {
   "equity_points": 180,
   "trades": 50,
-  "equity_points_total": 11,
+  "equity_points_total": 12,
   "trades_total": 0,
   "trades_shown": 0,
-  "note": "rolling window; full history in the private repo. showing 11 of 11 cycles and 0 of 0 closed trades"
+  "note": "rolling window; full history in the private repo. showing 12 of 12 cycles and 0 of 0 closed trades"
  },
  "risk_note": "no stop-loss: position size is the exposure, so trades have no fixed R and expectancy in R is not defined for this system",
  "redacted": true
