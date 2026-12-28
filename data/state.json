@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-28T14:11:18+05:30",
+ "as_of": "2026-12-28T14:12:21+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
@@ -9,7 +9,20 @@
   "peak_usd": 1075.3,
   "drawdown_pct": 0.0
  },
- "positions": [],
+ "positions": [
+  {
+   "coin": "XRP",
+   "lots": -37,
+   "notional_usd": 28.4102,
+   "upnl_usd": -0.0682
+  },
+  {
+   "coin": "DOGE",
+   "lots": -5,
+   "notional_usd": 23.4908,
+   "upnl_usd": -0.1108
+  }
+ ],
  "open_orders": [],
  "cycle": {
   "gross": {
@@ -17,7 +30,24 @@
    "gross_pct": 0.04661664250284907,
    "ok": true
   },
-  "executed": [],
+  "executed": [
+   {
+    "book": "B",
+    "coin": "XRP",
+    "side": "sell",
+    "lots": 37,
+    "price": 0.766,
+    "fee_usd": 0.02239018
+   },
+   {
+    "book": "B",
+    "coin": "DOGE",
+    "side": "sell",
+    "lots": 5,
+    "price": 0.04676,
+    "fee_usd": 0.018470200000000003
+   }
+  ],
   "errors": []
  },
  "history": [],
@@ -419,6 +449,47 @@
    "detail": "sized and planned"
   }
  ],
+ "execution": {
+  "planned": [
+   {
+    "book": "B",
+    "coin": "XRP",
+    "side": "sell",
+    "lots": 27
+   },
+   {
+    "book": "B",
+    "coin": "DOGE",
+    "side": "sell",
+    "lots": 3
+   },
+   {
+    "book": "B",
+    "coin": "ETH",
+    "side": "sell",
+    "lots": 1
+   }
+  ],
+  "executed": [
+   {
+    "book": "B",
+    "coin": "XRP",
+    "side": "sell",
+    "lots": 37,
+    "price": 0.766,
+    "fee_usd": 0.02239018
+   },
+   {
+    "book": "B",
+    "coin": "DOGE",
+    "side": "sell",
+    "lots": 5,
+    "price": 0.04676,
+    "fee_usd": 0.018470200000000003
+   }
+  ],
+  "note": "planned is what the cycle intended; executed is what the venue confirmed. positions[] is what is actually held, read from the books."
+ },
  "market": {
   "note": "daily closes, last 120 sessions",
   "coins": {
