@@ -1,26 +1,26 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-30T10:15:12+05:30",
+ "as_of": "2026-12-30T13:47:25+05:30",
  "venue": "demo.delta.exchange (read only)",
  "dry_run": true,
  "equity": {
-  "usd": 860.52,
-  "inr": 80484.44,
+  "usd": 860.61,
+  "inr": 80578.91,
   "capital_inr": 80000.0,
   "books": 2,
-  "peak_inr": 80432.74,
+  "peak_inr": 80571.33,
   "drawdown_pct": 0.0,
   "segment": 2,
   "segment_started_at": "2026-12-28T14:13:29+05:30",
-  "return_since_start_pct": 0.606,
+  "return_since_start_pct": 0.724,
   "note": "account level: the sum of the books. capital_inr is deployed capital, which is below the owner's 200,000 INR cap. peak, drawdown and return are all inside one capital segment; a capital change opens a new one rather than joining two scales."
  },
  "positions": [
   {
    "coin": "XRP",
    "lots": -37,
-   "notional_usd": 28.0134,
-   "upnl_usd": 0.3286,
+   "notional_usd": 27.9653,
+   "upnl_usd": 0.3767,
    "stop_loss": 0.835,
    "take_profit": 0.0766,
    "liquidation_price": 0.8391,
@@ -29,8 +29,8 @@
   {
    "coin": "DOGE",
    "lots": -5,
-   "notional_usd": 23.3761,
-   "upnl_usd": 0.0039,
+   "notional_usd": 23.3585,
+   "upnl_usd": 0.0215,
    "stop_loss": 0.0555,
    "take_profit": 0.004676,
    "liquidation_price": 0.055807,
@@ -73,9 +73,9 @@
  ],
  "cycle": {
   "gross": {
-   "held_notional_usd": 51.3895,
-   "held_pct_of_equity": 5.97,
-   "planned_order_notional_usd": 17.6788,
+   "held_notional_usd": 51.3238,
+   "held_pct_of_equity": 5.96,
+   "planned_order_notional_usd": 17.6574,
    "note": "held is what the account carries now, summed from positions[]; planned is the notional this cycle intended to trade"
   },
   "executed": [],
@@ -90,8 +90,8 @@
    "capital_inr": 40000.0,
    "started_at": null,
    "equity_usd": 430.11,
-   "equity_inr": 40228.19,
-   "fx_usdinr": 93.53,
+   "equity_inr": 40271.2,
+   "fx_usdinr": 93.63,
    "funding_accrued_usd": {},
    "positions": [],
    "equity_series": [
@@ -118,6 +118,13 @@
     },
     {
      "t": "2026-12-29T13:39:11+05:30",
+     "usd": 430.11,
+     "inr": 39978.49,
+     "segment": 2,
+     "capital_usd": 430.1075
+    },
+    {
+     "t": "2026-12-30T13:47:20+05:30",
      "usd": 430.11,
      "inr": 39978.49,
      "segment": 2,
@@ -152,6 +159,14 @@
     },
     {
      "t": "2026-12-29T13:39:11+05:30",
+     "kind": "capital_change",
+     "from_usd": 430.1075,
+     "to_usd": 430.1075,
+     "segment": 2,
+     "why": "book capital changed"
+    },
+    {
+     "t": "2026-12-30T13:47:20+05:30",
      "kind": "capital_change",
      "from_usd": 430.1075,
      "to_usd": 430.1075,
@@ -255,6 +270,12 @@
      "date": "2026-12-29",
      "equity_usd": 430.11,
      "weights": {}
+    },
+    {
+     "t": "2026-12-30T13:47:20+05:30",
+     "date": "2026-12-30",
+     "equity_usd": 430.11,
+     "weights": {}
     }
    ]
   },
@@ -264,29 +285,29 @@
    "long_only": false,
    "capital_inr": 40000.0,
    "started_at": "2026-12-28T13:59:27+05:30",
-   "equity_usd": 430.41,
-   "equity_inr": 40256.25,
-   "fx_usdinr": 93.53,
+   "equity_usd": 430.5,
+   "equity_inr": 40307.71,
+   "fx_usdinr": 93.63,
    "funding_accrued_usd": {
-    "XRP": 0.008263,
-    "DOGE": 0.006893
+    "XRP": 0.0167,
+    "DOGE": 0.01394
    },
    "positions": [
     {
      "coin": "XRP",
      "lots": -37,
      "entry_price": 0.766,
-     "current_price": 0.75712024,
-     "notional_usd": 28.0134,
-     "upnl_usd": 0.3286
+     "current_price": 0.75581788,
+     "notional_usd": 27.9653,
+     "upnl_usd": 0.3767
     },
     {
      "coin": "DOGE",
      "lots": -5,
      "entry_price": 0.04676,
-     "current_price": 0.04675218,
-     "notional_usd": 23.3761,
-     "upnl_usd": 0.0039
+     "current_price": 0.04671703,
+     "notional_usd": 23.3585,
+     "upnl_usd": 0.0215
     }
    ],
    "equity_series": [
@@ -315,6 +336,13 @@
      "t": "2026-12-29T13:39:12+05:30",
      "usd": 430.41,
      "inr": 40007.01,
+     "segment": 2,
+     "capital_usd": 430.1075
+    },
+    {
+     "t": "2026-12-30T13:47:21+05:30",
+     "usd": 430.5,
+     "inr": 40014.56,
      "segment": 2,
      "capital_usd": 430.1075
     }
@@ -347,6 +375,14 @@
     },
     {
      "t": "2026-12-29T13:39:12+05:30",
+     "kind": "capital_change",
+     "from_usd": 430.1075,
+     "to_usd": 430.1075,
+     "segment": 2,
+     "why": "book capital changed"
+    },
+    {
+     "t": "2026-12-30T13:47:21+05:30",
      "kind": "capital_change",
      "from_usd": 430.1075,
      "to_usd": 430.1075,
@@ -489,6 +525,15 @@
       "XRP": -0.065085,
       "DOGE": -0.054311
      }
+    },
+    {
+     "t": "2026-12-30T13:47:21+05:30",
+     "date": "2026-12-30",
+     "equity_usd": 430.5,
+     "weights": {
+      "XRP": -0.064961,
+      "DOGE": -0.05426
+     }
     }
    ]
   }
@@ -563,8 +608,8 @@
   }
  ],
  "execution": {
-  "cycle_id": "2026-12-29T13:39",
-  "cycle_at": "2026-12-29T13:39:11+05:30",
+  "cycle_id": "2026-12-30T13:47",
+  "cycle_at": "2026-12-30T13:47:20+05:30",
   "state": "dry_run",
   "planned": [
    {
@@ -13284,7 +13329,7 @@
    }
   ]
  },
- "next_cycle_at": "2026-12-30T13:35:00+05:30",
+ "next_cycle_at": "2026-12-31T13:35:00+05:30",
  "next_cycle_kind": "daily check",
  "equity_series": [
   {
@@ -13311,6 +13356,11 @@
    "t": "2026-12-29T13:39:12+05:30",
    "inr": 80432.74,
    "error": null
+  },
+  {
+   "t": "2026-12-30T13:47:22+05:30",
+   "inr": 80571.33,
+   "error": null
   }
  ],
  "capital_changes": [
@@ -13325,10 +13375,10 @@
  "window": {
   "equity_points": 180,
   "trades": 50,
-  "equity_points_total": 5,
+  "equity_points_total": 6,
   "trades_total": 0,
   "trades_shown": 0,
-  "note": "rolling window; full history in the private repo. showing 5 of 5 cycles and 0 of 0 closed trades"
+  "note": "rolling window; full history in the private repo. showing 6 of 6 cycles and 0 of 0 closed trades"
  },
  "risk_note": "every position carries a stop loss and a take profit resting on the venue, sized from ATR at entry and capped just inside the liquidation price the venue allows. There is no fixed R: the stop distance is not a risk unit the strategy sizes to, so expectancy in R is not defined for this system",
  "benchmark": {
